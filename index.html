@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SheeFinds | Dresses @ KES 650</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SheeFinds</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="admin.html">Admin</a>
+        <a href="https://www.tiktok.com/@sheefinds" target="_blank">TikTok</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Find Your Perfect Dress</h2>
+</section>
+
+<div class="container">
+    <h2 style="margin-bottom:20px;">Latest Dresses</h2>
+    <div class="products" id="products"></div>
+</div>
+
+<footer>
+    © 2025 SheeFinds · Dresses @ KES 650
+</footer>
+
+<script>
+const PRICE = 650;
+
+// Pre-defined dresses (relative paths to images)
+const products = [
+    {name: "Dress 1", image: "images/dress1.jpg"},
+    {name: "Dress 2", image: "images/dress2.jpg"},
+    {name: "Dress 3", image: "images/dress3.jpg"}
+];
+
+const container = document.getElementById("products");
+
+products.forEach(p => {
+    container.innerHTML += `
+    <div class="product">
+        <img src="${p.image}" alt="${p.name}">
+        <div class="product-info">
+            <h3>${p.name}</h3>
+            <div class="price">KES ${PRICE}</div>
+            <div class="buttons">
+                <button class="whatsapp" onclick="order('${p.name}')">Order WhatsApp</button>
+            </div>
+        </div>
+    </div>`;
+});
+
+function order(name){
+    // Redirect to WhatsApp with pre-filled message
+    const whatsappNumber = "+254799474830";
+    const text = `Hello! I want to order: ${name}`;
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+}
+</script>
+
+</body>
+</html>

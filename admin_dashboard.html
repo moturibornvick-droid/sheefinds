@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SheeFinds Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<style>
+form { margin-bottom: 20px; }
+select, input[type="text"] { padding: 5px; margin: 5px 0; width: 100%; }
+button { padding: 10px 15px; margin-top: 10px; cursor: pointer; }
+.products { display: flex; flex-wrap: wrap; gap: 20px; }
+.product { width: 150px; border: 1px solid #ccc; padding: 10px; border-radius: 5px; position: relative; }
+.product img { width: 100%; height: 150px; object-fit: cover; }
+.delete { position: absolute; top: 5px; right: 5px; background: red; color: #fff; border: none; border-radius: 50%; cursor: pointer; width: 25px; height: 25px; }
+</style>
+</head>
+<body>
+
+<h1>SheeFinds Admin</h1>
+
+<form id="addProductForm">
+    <label>Dress Name:</label>
+    <input type="text" id="productName" required>
+
+    <label>Select Dress Image:</label>
+    <select id="productImage" required>
+        <option value="">--Select Image--</option>
+        <option value="images/dress1.jpg">Dress 1</option>
+        <option value="images/dress2.jpg">Dress 2</option>
+        <option value="images/dress3.jpg">Dress 3</option>
+    </select>
+
+    <button type="submit">Add Dress</button>
+</form>
+
+<h2>Current Dresses</h2>
+<div class="products" id="productsList"></div>
+
+<script>
+let products = JSON.parse(localStorage.getItem("sheefinds_products")) || [];
+const productsList = document.getElementById("productsList");
+
+function displayProducts() {
+    productsList.innerHTML = "";
+    products.forEach((p, index) => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+            <button class="delete" onclick="deleteProduct(${index})">x</button>
+            <img src="${p.image}" alt="${p.name}">
+            <h4>${p.name}</h4>
+        `;
+        productsList.appendChild(div);
+    });
+}
+
+function deleteProduct(index) {
+    products.splice(index, 1);
+    localStorage.setItem("sheefinds_products", JSON.stringify(products));
+    displayProducts();
+}
+
+document.getElementById("addProductForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const name = document.getElementById("productName").value;
+    const image = document.getElementById("productImage").value;
+    if(image){
+        products.push({name: name, image: image});
+        localStorage.setItem("sheefinds_products", JSON.stringify(products));
+        displayProducts();
+        document.getElementById("addProductForm").reset();
+    }
+});
+
+displayProducts();
+</script>
+
+</body>
+</html>
